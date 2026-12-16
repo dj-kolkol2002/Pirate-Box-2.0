@@ -226,7 +226,7 @@ sudo cp -p /usr/local/share/pirate-box/apps.json \
 sudoedit /usr/local/share/pirate-box/apps.json
 ```
 
-Sprawdź ścieżkę profilu Chromium, adres własnego AdGuard i niepotrzebne kafelki. Format opisuje [README](../README.md#kafelki-i-appsjson).
+Sprawdź ścieżkę profilu Chromium, adres własnego AdGuard i niepotrzebne kafelki. Format opisuje [README](../README.md#quick-start).
 
 Sprawdź składnię JSON bez uruchamiania aplikacji:
 

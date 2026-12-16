@@ -41,7 +41,7 @@ Nie należy tworzyć pustych plików statusu, aby pozorować działającą integ
 | Ustawienia obrazu | `wlr-randr`, `systemd-run`, `systemctl --user` | Zabezpieczenie zmiany obrazu używa czasowego rollbacku |
 | Zdalny pulpit | `wayvnc` i istniejąca bezpieczna konfiguracja użytkownika | Serwer jest procesem launchera, nie nową jednostką instalowaną przez CMake |
 
-Dokładna ścieżka statusu DNS jest określona przez `dns-watchdog-ui.h`;
+Dokładna ścieżka statusu DNS jest określona przez `modules/dns-watchdog-ui.h`;
 przy zmianach backendu porównaj jego kontrakt ze źródłem.
 Sama obecność ścieżki w tabeli nie zastępuje specyfikacji formatu danych backendu.
 

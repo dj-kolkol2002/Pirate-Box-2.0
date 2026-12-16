@@ -72,7 +72,7 @@ public:
 
 #define QProcess PresentationProcess
 // The retired dialog is tested in isolation, not included by the launcher.
-#include "../audio-ui.h"
+#include "../modules/audio-ui.h"
 #define main pirateBoxProductionEntryPoint
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wsubobject-linkage"

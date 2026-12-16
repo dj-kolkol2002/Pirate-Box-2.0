@@ -1,5 +1,5 @@
 #pragma once
-#include "ui/components.h"
+#include "../ui/components.h"
 
 #include <QDialog>
 #include <QVBoxLayout>

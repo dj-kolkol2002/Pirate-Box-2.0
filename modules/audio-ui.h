@@ -1,7 +1,7 @@
 #pragma once
 // Retired dialog, retained for historical regression tests only.
 // The production launcher uses ui/audio-output-panel.h as its sole audio UI.
-#include "ui/components.h"
+#include "../ui/components.h"
 
 #include <QDialog>
 #include <QVBoxLayout>

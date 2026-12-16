@@ -1,13 +1,13 @@
-# Obrazy do README
+# README images
 
-| Nazwa pliku | Zawartość |
+| File | Content |
 |---|---|
-| `pirate-box-setup.jpg` | Gotowe stanowisko z telewizorem i klawiaturą z touchpadem |
-| `pirate-box-home.png` | Ekran główny launchera |
-| `pirate-box-settings.png` | Ustawienia obrazu i wyglądu |
-| `pirate-box-adguard.png` | Panel AdGuard Home |
+| `pirate-box-setup.jpg` | Reference TV setup and wireless touchpad keyboard |
+| `pirate-box-home.png` | Launcher home screen |
+| `pirate-box-settings.png` | Display and appearance settings |
+| `pirate-box-adguard.png` | AdGuard Home dashboard |
 
-Nie publikuj obrazów zawierających hasła Wi‑Fi, kody parowania, publiczne
-adresy, numery seryjne ani dane kont. Zrzut panelu administracyjnego publikuj
-wyłącznie po zamaskowaniu adresów IP, nazw klientów, zapytań DNS i innych danych
-prywatnych.
+Do not publish images containing Wi-Fi passwords, pairing codes, public
+addresses, serial numbers or account data. Publish an administration-panel
+screenshot only after masking IP addresses, client names, DNS queries and other
+private data.

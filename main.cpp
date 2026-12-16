@@ -4,20 +4,20 @@
 #include "ui/power-confirmation.h"
 #include "ui/app-tile.h"
 #include "ui/navigation.h"
-#include "disk-manager-ui.h"
-#include "system-info-ui.h"
-#include "recovery-ui.h"
-#include "notification-center-ui.h"
-#include "adguard-backup-ui.h"
-#include "adguard-stats-ui.h"
-#include "dns-watchdog-ui.h"
-#include "network-ui.h"
-#include "display-ui.h"
-#include "speedtest-ui.h"
-#include "usb-ui.h"
-#include "diagnostics-ui.h"
-#include "monitoring-ui.h"
-#include "watchdog-ui.h"
+#include "modules/disk-manager-ui.h"
+#include "modules/system-info-ui.h"
+#include "modules/recovery-ui.h"
+#include "modules/notification-center-ui.h"
+#include "modules/adguard-backup-ui.h"
+#include "modules/adguard-stats-ui.h"
+#include "modules/dns-watchdog-ui.h"
+#include "modules/network-ui.h"
+#include "modules/display-ui.h"
+#include "modules/speedtest-ui.h"
+#include "modules/usb-ui.h"
+#include "modules/diagnostics-ui.h"
+#include "modules/monitoring-ui.h"
+#include "modules/watchdog-ui.h"
 #include <QTimer>
 #include <QByteArray>
 #include <sys/socket.h>
@@ -26,10 +26,10 @@
 #include <cstring>
 #include <cstddef>
 
-#include "pirate-screensaver-ui.h"
-#include "pirate-update-ui.h"
+#include "modules/pirate-screensaver-ui.h"
+#include "modules/pirate-update-ui.h"
 #include <QShortcut>
-#include "pirate-i18n.h" // PIRATE_I18N_V1
+#include "modules/pirate-i18n.h" // PIRATE_I18N_V1
 #include <QLocale>
 #include <QDebug>
 #include <QSignalBlocker>
