@@ -1,0 +1,32 @@
+<RCC>
+  <qresource prefix="/pirate">
+    <file>styles/theme.qss</file>
+    <file>i18n/en.json</file>
+    <file>icons/app.svg</file>
+    <file>icons/settings.svg</file>
+    <file>icons/play.svg</file>
+    <file>icons/film.svg</file>
+    <file>icons/music.svg</file>
+    <file>icons/globe.svg</file>
+    <file>icons/game.svg</file>
+    <file>icons/steam.svg</file>
+    <file>icons/folder.svg</file>
+    <file>icons/shield.svg</file>
+    <file>icons/terminal.svg</file>
+    <file>icons/skull.svg</file>
+    <file>icons/speedtest.svg</file>
+    <file>icons/display.svg</file>
+    <file>icons/audio.svg</file>
+    <file>icons/disk.svg</file>
+    <file>icons/bell.svg</file>
+    <file>icons/activity.svg</file>
+    <file>icons/power.svg</file>
+    <file>icons/restart.svg</file>
+    <file>icons/bluetooth.svg</file>
+    <file>icons/headphones.svg</file>
+    <file>icons/keyboard.svg</file>
+    <file>icons/check.svg</file>
+    <file>icons/check-light.svg</file>
+    <file>icons/chevron-down.svg</file>
+  </qresource>
+</RCC>

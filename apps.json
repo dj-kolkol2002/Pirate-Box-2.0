@@ -1,0 +1,112 @@
+[
+    {
+        "name": "Kodi",
+        "desc": "Filmy i telewizja",
+        "icon": "film",
+        "color": "#176a89",
+        "command": [
+            "kodi",
+            "--fullscreen"
+        ]
+    },
+    {
+        "name": "YouTube",
+        "desc": "Filmy i transmisje",
+        "icon": "play",
+        "color": "#FF0000",
+        "command": [
+            "@browser",
+            "https://www.youtube.com/"
+        ],
+        "profile": "firefox"
+    },
+    {
+        "name": "Cinejoy",
+        "desc": "Katalog VOD • online",
+        "icon": "skull",
+        "color": "#89551b",
+        "command": [
+            "@browser",
+            "https://cinejoy.pk/"
+        ],
+        "profile": "cinejoy"
+    },
+    {
+        "name": "Spotify",
+        "desc": "Muzyka i podcasty",
+        "icon": "music",
+        "color": "#1DB954",
+        "command": [
+            "chromium",
+            "--password-store=basic",
+            "--ozone-platform=wayland",
+            "--lang=pl",
+            "--user-data-dir=~/.config/pirate-box/chromium",
+            "--no-first-run",
+            "--disable-background-mode",
+            "--kiosk",
+            "https://open.spotify.com/"
+        ]
+    },
+    {
+        "name": "Firefox",
+        "desc": "Internet i VOD",
+        "icon": "globe",
+        "color": "#86442c",
+        "command": [
+            "@browser",
+            "about:home"
+        ],
+        "profile": "firefox"
+    },
+    {
+        "name": "Steam Link",
+        "desc": "Steam Remote Play",
+        "icon": "steam",
+        "color": "#264c85",
+        "command": [
+            "@steamlink"
+        ]
+    },
+    {
+        "name": "RetroArch",
+        "desc": "Gry retro",
+        "icon": "game",
+        "color": "#554081",
+        "command": [
+            "retroarch",
+            "--fullscreen"
+        ]
+    },
+    {
+        "name": "Pliki NVMe",
+        "desc": "Biblioteka SMB",
+        "icon": "folder",
+        "color": "#306a60",
+        "command": [
+            "pcmanfm",
+            "~/Media"
+        ],
+        "folder": true
+    },
+    {
+        "name": "AdGuard Home",
+        "desc": "Zarządzanie DNS",
+        "icon": "shield",
+        "color": "#2f6948",
+        "command": [
+            "@browser",
+            "http://127.0.0.1:8080/"
+        ],
+        "profile": "adguard"
+    },
+    {
+        "name": "Terminal",
+        "desc": "Konsola systemowa Linux",
+        "icon": "terminal",
+        "color": "#3e596b",
+        "command": [
+            "foot"
+        ]
+    }
+]

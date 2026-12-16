@@ -1,0 +1,16 @@
+/build/
+/build-redesign/
+/backups/
+/exports/
+/.redesign-baseline/
+*.bak*
+*.stable*
+*.log
+*.tar.gz
+*.zip
+*.key
+*.pem
+.env
+.env.*
+__pycache__/
+.DS_Store
