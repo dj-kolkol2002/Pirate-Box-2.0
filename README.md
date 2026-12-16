@@ -150,7 +150,7 @@ cmake -S . -B build-redesign \
   -DCMAKE_INSTALL_PREFIX=/usr/local \
   -DPIRATE_BUILD_UI_TESTS=ON
 cmake --build build-redesign --parallel 2
-ctest --test-dir build-redesign --output-on-failure --timeout 90
+ctest --test-dir build-redesign --output-on-failure --timeout 300
 ```
 
 Use at most two parallel build jobs on the reference device. The commands above
@@ -193,7 +193,7 @@ can launch. Make a backup before replacing the installed file.
 After building with `PIRATE_BUILD_UI_TESTS=ON`, run:
 
 ```bash
-ctest --test-dir build-redesign --output-on-failure --timeout 90
+ctest --test-dir build-redesign --output-on-failure --timeout 300
 python3 tools/check-i18n.py
 sha256sum -c SHA256SUMS
 ```

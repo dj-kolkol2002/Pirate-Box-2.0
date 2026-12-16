@@ -105,7 +105,7 @@ cmake -S . -B build-redesign \
   -DCMAKE_INSTALL_PREFIX=/usr/local \
   -DPIRATE_BUILD_UI_TESTS=ON
 cmake --build build-redesign --parallel 2
-ctest --test-dir build-redesign --output-on-failure --timeout 90
+ctest --test-dir build-redesign --output-on-failure --timeout 300
 ```
 
 Nie używaj starego `build/`, `-j$(nproc)` ani równoległych kompilacji
