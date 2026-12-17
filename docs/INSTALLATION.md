@@ -1,82 +1,84 @@
-# Instalacja Pirate-Box 2.0
+# Installing Pirate-Box 2.0
 
-[Powrót do README](../README.md)
+[Back to README](../README.md)
 
-## Zanim zaczniesz
+## Before you start
 
-Ta instrukcja obejmuje:
+This guide covers:
 
-1. instalację **launchera C++/Qt** na nowym systemie z pulpitem;
-2. konfigurację listy aplikacji i opcjonalnego autostartu labwc;
-3. różnice względem istniejącego urządzenia z Watchdogiem i Recovery.
+1. installing the **C++/Qt launcher** on a new desktop system;
+2. configuring the application list and optional labwc autostart;
+3. the differences between a new installation and an existing device with Watchdog and Recovery.
 
-Nie instaluje brakujących backendów i nie odtwarza całego obrazu urządzenia.
-Przed przenosinami przeczytaj [INTEGRATIONS.md](INTEGRATIONS.md).
+It does not install missing backends or recreate the complete device image.
+Read [INTEGRATIONS.md](INTEGRATIONS.md) before migrating a device.
 
-**Wszystkie polecenia administracyjne wykonuje użytkownik świadomie.**
-Nie uruchamiaj całej sesji budowania ani launchera jako root.
-Na działającym urządzeniu zamiast poniższej procedury użyj
-[DEPLOYMENT.md](../DEPLOYMENT.md).
+**Run every administrative command deliberately.**
+Do not run the complete build session or launcher as `root`.
+For an operating device, use [DEPLOYMENT.md](../DEPLOYMENT.md) instead of the
+procedure below.
 
-## Wymagania
+## Requirements
 
-### Sprzęt i system
+### Hardware and system
 
-- Raspberry Pi z systemem ARM64; środowisko projektu: Debian 13 / Raspberry Pi OS,
-  labwc i Wayland, z dostępem do systemowego i użytkownikowego D-Bus.
-- Działający pulpit, sterownik graficzny, ekran i klawiatura/mysz.
-- Połączenie internetowe do pobrania pakietów i aplikacji.
-- Konto użytkownika pulpitu; uprawnienia administracyjne potrzebne tylko
-  do instalacji pakietów i plików systemowych.
+- A Raspberry Pi running an ARM64 system; the project environment is Debian 13 /
+  Raspberry Pi OS, labwc and Wayland, with access to both the system and user D-Bus.
+- A working desktop, graphics driver, display and keyboard/mouse.
+- Internet access to download packages and applications.
+- A desktop user account; administrative privileges are needed only to install
+  packages and system files.
 
-Zweryfikowana konfiguracja kompilacji używa Qt **6.8.2**, C++17 i CMake ≥ 3.21.
-CMake deklaruje Qt ≥ 6.2, ale nie jest to potwierdzenie działania na każdej
-starszej dystrybucji. Instrukcja nie obejmuje ARM32, X11 jako głównego pulpitu,
-Windows ani macOS.
+The verified build configuration uses Qt **6.8.2**, C++17 and CMake ≥ 3.21.
+CMake declares Qt ≥ 6.2, but that does not confirm compatibility with every
+older distribution. This guide does not cover ARM32, X11 as the primary desktop,
+Windows or macOS.
 
-### Zakres zależności
+### Dependency scope
 
-| Cel | Zależności |
+| Purpose | Dependencies |
 |---|---|
-| Kompilacja i narzędzia testowe | `build-essential`, `cmake`, `qt6-base-dev`, `python3` |
-| Wayland i ikony | `qt6-wayland`, `qt6-qpa-plugins`, `libqt6svg6` |
-| Tłumaczenia i czcionki | `qt6-translations-l10n`, `fonts-noto-core` |
-| Autoryzacja | `polkitd`, `pkexec` i agent graficzny, np. `lxpolkit` |
-| Dźwięk | `pulseaudio-utils` i działający serwer PulseAudio lub PipeWire-Pulse |
-| Bluetooth | `bluez`, adapter i systemowy agent parowania |
-| Zewnętrzne aplikacje | Instalowane oddzielnie |
+| Build and test tools | `build-essential`, `cmake`, `qt6-base-dev`, `python3` |
+| Wayland and icons | `qt6-wayland`, `qt6-qpa-plugins`, `libqt6svg6` |
+| Translations and fonts | `qt6-translations-l10n`, `fonts-noto-core` |
+| Authorization | `polkitd`, `pkexec` and a graphical agent, for example `lxpolkit` |
+| Audio | `pulseaudio-utils` and a running PulseAudio or PipeWire-Pulse server |
+| Bluetooth | `bluez`, an adapter and a system pairing agent |
+| External applications | Installed separately |
 
-Nie instaluj równolegle dwóch konkurencyjnych serwerów audio ani agentów
-Polkit. Nie zastępuj działającej konfiguracji sieci/audio samą listą pakietów.
+Do not install two competing audio servers or Polkit agents in parallel.
+Do not replace a working network or audio configuration with this package list alone.
 
-## Instalacja launchera od zera
+## Installing the launcher from scratch
 
-**Ta sekcja jest przeznaczona wyłącznie dla nowej instalacji.**
-Jeżeli masz już `pirate-box.service`, stabilny Recovery lub działający
-Pirate-Box, nie wykonuj tutaj `cmake --install`, konfiguratora ani zmian autostartu.
+**This section is only for a new installation.**
+If you already have `pirate-box.service`, stable Recovery or a working
+Pirate-Box, do not run `cmake --install`, the setup tool or autostart changes
+described here.
 
-### 1. Przygotuj pulpit i źródła
+### 1. Prepare the desktop and source tree
 
-Zainstaluj system ARM64 z pulpitem labwc i zaloguj się lokalnie.
-Sam launcher nie instaluje menedżera logowania ani autologowania.
+Install an ARM64 system with the labwc desktop and log in locally.
+The launcher does not install a display manager or configure automatic login.
 
-Jeżeli budujesz urządzenie TV z automatycznym startem po włączeniu, ustaw
-autologowanie do pulpitu w konfiguratorze swojej dystrybucji. Pamiętaj, że
-autologowanie daje fizycznemu użytkownikowi dostęp do tego konta.
+If you are building a TV device that starts automatically after power-on,
+configure desktop autologin using your distribution's configuration tool.
+Remember that autologin gives a physical user access to that account.
 
-Skopiuj pełny katalog źródeł, np. do `~/Pirate-Box-redesign`.
-Publiczny pakiet zawiera testy UI, bez lokalnego historycznego baseline’u. Nie ma tu opublikowanego adresu repozytorium,
-z którego można bezpiecznie podać gotowe `git clone`.
+Copy the complete source directory, for example to `~/Pirate-Box-redesign`.
+The public package contains UI tests but no local historical baseline. No public
+repository URL is included from which a ready-made `git clone` command could
+be safely provided.
 
 ```sh
 cd ~/Pirate-Box-redesign
 ```
 
-Jeżeli wybrałeś inną lokalizację, odpowiednio zmień tę ścieżkę.
+Adjust the path if you chose a different location.
 
-### 2. Zainstaluj zależności kompilacji i interfejsu
+### 2. Install build and UI dependencies
 
-Na nowym Debianie/Raspberry Pi OS, jako użytkownik z prawem do `sudo`:
+On a new Debian or Raspberry Pi OS system, as a user with `sudo` access:
 
 ```sh
 sudo apt-get update
@@ -85,19 +87,20 @@ sudo apt-get install build-essential cmake qt6-base-dev python3 \
   fonts-noto-core polkitd pkexec
 ```
 
-Qt Widgets, Xml, DBus i Test są w bazowym pakiecie deweloperskim Qt.
-Nie potrzeba Qt Bluetooth ani deweloperskiego QtSvg do tej implementacji.
+Qt Widgets, XML, D-Bus and Test are included in the base Qt development package.
+This implementation does not require Qt Bluetooth or the QtSvg development package.
 
-Jeśli pulpit nie ma agenta Polkit:
+If the desktop does not provide a Polkit agent:
 
 ```sh
 sudo apt-get install lxpolkit
 ```
 
-Sam zainstalowany pakiet nie gwarantuje uruchomienia agenta w sesji.
-Sprawdź autostart pulpitu; nie dodawaj drugiego agenta, jeśli jeden już działa.
+Installing the package alone does not guarantee that the agent runs in the
+session. Check the desktop autostart and do not add a second agent when one is
+already active.
 
-### 3. Skompiluj i przetestuj
+### 3. Build and test
 
 ```sh
 cmake -S . -B build-redesign \
@@ -108,21 +111,22 @@ cmake --build build-redesign --parallel 2
 ctest --test-dir build-redesign --output-on-failure --timeout 300
 ```
 
-Nie używaj starego `build/`, `-j$(nproc)` ani równoległych kompilacji
-przekraczających łącznie dwa zadania.
-Testy nie wymagają uruchamiania produkcyjnego launchera ani usług biznesowych.
+Do not use the old `build/`, `-j$(nproc)`, or parallel builds that exceed two
+jobs in total.
+The tests do not require the production launcher or business services to run.
 
-W publicznym pakiecie uruchamiane są cztery profile UI. Lokalny audyt historycznych kopii nie jest częścią eksportu.
+The public package runs four UI profiles. The local audit of historical copies
+is not part of the export.
 
-### 4. Sprawdź pliki instalacyjne
+### 4. Inspect the installation files
 
-Opcjonalna instalacja do katalogu roboczego, bez uprawnień administratora:
+Optional installation into a working directory, without administrative privileges:
 
 ```sh
 DESTDIR="$PWD/build-redesign/stage" cmake --install build-redesign
 ```
 
-Przy prefiksie `/usr/local` pakiet obejmuje:
+With the `/usr/local` prefix, the package contains:
 
 ```text
 /usr/local/bin/pirate-box
@@ -132,21 +136,21 @@ Przy prefiksie `/usr/local` pakiet obejmuje:
 /usr/local/share/polkit-1/actions/org.piratebox.admin.policy
 ```
 
-**Helper administracyjny nie jest instalowany do `bin`; właściwa ścieżka to
-`/usr/local/libexec/pirate-box/pirate-box-admin`.** Ścieżka wynika z GNUInstallDirs
-i jest wpisywana do launchera oraz wygenerowanej polityki Polkit.
-Przy innym prefiksie musisz zachować zgodność wszystkich tych ścieżek.
+**The administrative helper is not installed in `bin`; its correct path is
+`/usr/local/libexec/pirate-box/pirate-box-admin`.** The path comes from
+GNUInstallDirs and is embedded in both the launcher and generated Polkit policy.
+When using another prefix, keep all these paths consistent.
 
-### 5. Zainstaluj launcher i politykę Polkit
+### 5. Install the launcher and Polkit policy
 
-Tylko na nowym systemie, bez aktywnej wcześniejszej instalacji:
+Only on a new system without an active previous installation:
 
 ```sh
 sudo cmake --install build-redesign
 ```
 
-CMake instaluje politykę pod prefiksem `/usr/local`. Aby polityka była dostępna
-w standardowym systemowym katalogu Polkit, zainstaluj również wygenerowany plik:
+CMake installs the policy below the `/usr/local` prefix. To make the policy
+available in Polkit's standard system directory, also install the generated file:
 
 ```sh
 sudo install -Dm644 build-redesign/org.piratebox.admin.policy \
@@ -154,17 +158,17 @@ sudo install -Dm644 build-redesign/org.piratebox.admin.policy \
 pkaction --action-id org.piratebox.admin
 ```
 
-Nie zastępuj wygenerowanego pliku polityką ze ścieżką do innego helpera.
-Nie ustawiaj setuid i nie zmieniaj helpera na plik zapisywalny przez zwykłych użytkowników.
-Polityka dopuszcza określone operacje dopiero po autoryzacji administratora.
+Do not replace the generated policy with one pointing at a helper in another path.
+Do not set setuid or make the helper writable by normal users.
+The policy permits specific operations only after administrator authorization.
 
-Instalacja **nie tworzy** `pirate-box.service`, stabilnej binarki Recovery,
-backendów Python, jednostek AdGuard ani reguł sudo dla tych integracji.
+Installation **does not create** `pirate-box.service`, a stable Recovery binary,
+Python backends, AdGuard units or sudo rules for these integrations.
 
-### 6. Ustaw bezpieczny pierwszy start
+### 6. Set a safe first start
 
-Kod przy braku preferencji próbuje uruchomić WayVNC. Na nowej instalacji
-wyłącz tę preferencję, dopóki sam nie skonfigurujesz bezpiecznego VNC:
+When the preference is absent, the code attempts to start WayVNC.
+On a new installation, disable this preference until you configure secure VNC yourself:
 
 ```sh
 mkdir -p "$HOME/.config/pirate-box"
@@ -174,51 +178,51 @@ if [ ! -e "$HOME/.config/pirate-box/settings.ini" ]; then
 fi
 ```
 
-Jeżeli plik już istnieje, powyższy blok go nie zmienia. Sprawdź i edytuj
-tylko klucz `vncEnabled`, nie zastępując pozostałych ustawień.
+If the file already exists, this block does not modify it. Check and edit only
+the `vncEnabled` key instead of overwriting other settings.
 
-### 7. Doinstaluj wybrane aplikacje
+### 7. Install selected applications
 
-Przykładowy zestaw z repozytoriów dystrybucji:
+An example set from distribution repositories:
 
 ```sh
 sudo apt-get install firefox-esr chromium kodi retroarch pcmanfm foot
 ```
 
-Nie musisz instalować aplikacji, których nie chcesz używać — odpowiednio
-zmień listę kafelków. Ich dostępność i działanie zależą od dystrybucji,
-akceleracji, kodeków i uprawnień użytkownika.
+You do not need to install applications you do not plan to use; update the tile
+list accordingly. Their availability and behavior depend on the distribution,
+acceleration, codecs and user permissions.
 
-Steam Link instaluj z zaufanego źródła Valve lub obsługiwanego repozytorium
-Raspberry Pi OS. Pakiet `steamlink` nie jest gwarantowany w zwykłym Debianie.
-Oficjalna informacja: <https://store.steampowered.com/app/353380/Steam_Link/>.
-Na komputerze z grami uruchom Steam i włącz Remote Play.
-Nie kopiuj danych parowania i nie uruchamiaj przypadkowych skryptów `curl | sudo sh`.
+Install Steam Link from a trusted Valve source or supported Raspberry Pi OS
+repository. The `steamlink` package is not guaranteed in standard Debian.
+Official information: <https://store.steampowered.com/app/353380/Steam_Link/>.
+Start Steam on the gaming computer and enable Remote Play.
+Do not copy pairing data or run arbitrary `curl | sudo sh` scripts.
 
-Do dźwięku, Bluetooth i ustawień HDMI, jeśli ich narzędzi brakuje:
+If the tools are missing, install support for audio, Bluetooth and HDMI settings:
 
 ```sh
 sudo apt-get install pulseaudio-utils bluez wlr-randr
 ```
 
-Powyższe polecenie nie tworzy działającego serwera audio. Jeśli pulpit używa
-PipeWire, potrzebny jest jego interfejs PulseAudio, zwykle `pipewire-pulse`;
-dobierz go do istniejącej instalacji zamiast bezwarunkowo wymieniać stos audio.
-Parowanie Bluetooth wymaga agenta pulpitu, np. dostarczanego przez Blueman.
+This command does not create a working audio server. If the desktop uses
+PipeWire, it needs its PulseAudio interface, usually `pipewire-pulse`; add it to
+the existing setup instead of unconditionally replacing the audio stack.
+Bluetooth pairing requires a desktop agent, such as one provided by Blueman.
 
-Opcjonalny WayVNC:
+Optional WayVNC:
 
 ```sh
 sudo apt-get install wayvnc
 ```
 
-Przed włączeniem go w interfejsie przygotuj własne uwierzytelnianie i szyfrowanie
-zgodnie z dokumentacją WayVNC. Projekt nie dostarcza gotowych certyfikatów.
-Pozostaw `vncEnabled=false`, dopóki konfiguracja nie jest gotowa.
+Before enabling it in the interface, create your own authentication and
+encryption configuration according to the WayVNC documentation.
+Keep `vncEnabled=false` until that configuration is ready.
 
-### 8. Dostosuj kafelki
+### 8. Customize tiles
 
-Przed edycją zachowaj kopię:
+Keep a backup before editing:
 
 ```sh
 sudo cp -p /usr/local/share/pirate-box/apps.json \
@@ -226,56 +230,57 @@ sudo cp -p /usr/local/share/pirate-box/apps.json \
 sudoedit /usr/local/share/pirate-box/apps.json
 ```
 
-Sprawdź ścieżkę profilu Chromium, adres własnego AdGuard i niepotrzebne kafelki. Format opisuje [README](../README.md#quick-start).
+Check the Chromium profile path, your AdGuard address and unneeded tiles.
+The format is described in the [README](../README.md#quick-start).
 
-Sprawdź składnię JSON bez uruchamiania aplikacji:
+Validate the JSON syntax without starting the application:
 
 ```sh
 python3 -m json.tool /usr/local/share/pirate-box/apps.json > /dev/null
 ```
 
-To sprawdza składnię, nie bezpieczeństwo lub dostępność poleceń.
-Python 3 musi być dostępny, jeśli używasz powyższego sprawdzenia oraz narzędzi Python.
+This validates syntax, not security or command availability.
+Python 3 must be available to use this check and the Python tools.
 
-### 9. Uruchom w sesji graficznej
+### 9. Start from the graphical session
 
-W terminalu otwartym na pulpicie labwc, jako zwykły użytkownik:
+In a terminal opened on the labwc desktop, as a normal user:
 
 ```sh
 /usr/local/bin/pirate-box
 ```
 
-Nie uruchamiaj równocześnie drugiej instancji. Zwykła sesja SSH bez dostępu
-do Waylanda nie jest równoważna terminalowi pulpitu.
+Do not start a second instance at the same time. A normal SSH session without
+Wayland access is not equivalent to a terminal on the desktop.
 
-Sprawdź na ekranie:
+Check on screen:
 
-- nawigację, fokus i powrót z aplikacji;
-- jasny/ciemny motyw oraz potwierdzenia z domyślną odmową;
-- jeden panel „Dźwięk” i osobny Bluetooth;
-- dostępność potrzebnych programów.
+- navigation, focus and return from applications;
+- light/dark theme and confirmations that default to refusal;
+- a single **Audio** panel and a separate Bluetooth panel;
+- availability of the required programs.
 
-Panele wymagające nieobecnych backendów mogą pokazywać błąd lub brak danych.
-Nie uruchamiaj testu Watchdoga ani operacji Recovery, jeśli nie masz
-zainstalowanego i sprawdzonego całego mechanizmu nadzorującego.
+Panels whose backends are absent can show an error or no data.
+Do not run the Watchdog test or Recovery operations unless the complete
+supervision mechanism is installed and verified.
 
-### 10. Opcjonalny konfigurator labwc
+### 10. Optional labwc setup tool
 
-Tylko po zamknięciu ręcznej próby i po sprawdzeniu obecnej konfiguracji:
+Only after closing the manual test and checking the current configuration:
 
 ```sh
 /usr/local/bin/pirate-box-setup-kiosk
 ```
 
-Program wykonuje kopię istniejącego `~/.config/labwc/rc.xml`, scala reguły
-i ustawia Alt+F4, Super+F11 oraz Super+T. Może zastąpić istniejące przypisania
-tych klawiszy i usuwa wybrane stare, szerokie reguły pełnego ekranu.
-Nie jest więc wyłącznie odczytem i nie należy go uruchamiać „dla sprawdzenia”.
-Zmiany działają po ponownym uruchomieniu sesji labwc.
+The program backs up the existing `~/.config/labwc/rc.xml`, merges rules and
+sets Alt+F4, Super+F11 and Super+T. It can replace existing bindings for these
+keys and removes selected old, broad fullscreen rules.
+It is not read-only and should not be run merely to inspect the system.
+The changes take effect after restarting the labwc session.
 
-### 11. Autostart bez usługi nadzorującej
+### 11. Autostart without a supervisor service
 
-Wariant dla nowej, prostej instalacji launchera:
+This variant is for a new, simple launcher installation:
 
 ```sh
 mkdir -p "$HOME/.config/labwc"
@@ -289,58 +294,63 @@ if ! grep -Fqx '/usr/local/bin/pirate-box &' "$HOME/.config/labwc/autostart" 2>/
 fi
 ```
 
-Ten wpis nie zapewnia Watchdoga ani Recovery. Nie dodawaj go, jeśli inny
-wpis lub usługa już uruchamia Pirate-Box — prosty test nie wykrywa wszystkich
-możliwych niestandardowych autostartów.
+This entry does not provide Watchdog or Recovery. Do not add it when another
+entry or service already starts Pirate-Box; the simple check does not detect all
+possible custom autostart mechanisms.
 
-Jeśli potrzebny jest agent Polkit, skonfiguruj jego autostart zgodnie z pulpitem.
-Nie dodawaj drugiego agenta i drugiej instancji WayVNC.
+If a Polkit agent is needed, configure its autostart for the desktop.
+Do not add a second agent or a second WayVNC instance.
 
-Wylogowanie, restart sesji lub urządzenia wykonaj dopiero po zapisaniu pracy
-i zapewnieniu sobie dostępu do systemu. Nie jest wymagany automatyczny reboot w tej instrukcji.
+Log out, restart the session or restart the device only after saving work and
+ensuring that you still have access to the system. This guide does not require
+an automatic reboot.
 
-## Instalacja pełnego urządzenia
+## Installing the complete device
 
-Do odtworzenia wszystkich funkcji potrzebujesz także komponentów wymienionych
-w [INTEGRATIONS.md](INTEGRATIONS.md), ich sprawdzonych instalatorów, polityk
-uprawnień, konfiguracji usług oraz kopii danych.
+To recreate all functionality, you also need the components listed in
+[INTEGRATIONS.md](INTEGRATIONS.md), their verified installers, authorization
+policies, service configuration and data backups.
 
-Nie ma w tym katalogu wystarczających źródeł, by uczciwie podać jedno polecenie
-instalujące kompletny system identyczny z działającym urządzeniem.
-Nie twórz pustych zastępników backendów, plików statusu ani „nowego Recovery”
-tylko po to, aby interfejs przestał zgłaszać ich brak.
+This directory does not contain enough source code to honestly provide one
+command that installs a complete system identical to the working device.
+Do not create empty replacement backends, status files or a "new Recovery" just
+to stop the interface reporting a missing component.
 
-## Aktualizacja i przywracanie
+## Updating and restoring
 
-Procedurę ogólną opisuje [DEPLOYMENT.md](../DEPLOYMENT.md). Skrypt wdrożenia konkretnego stanowiska, jego sumy, kopie i ścieżki nie są częścią publicznego pakietu.
+[DEPLOYMENT.md](../DEPLOYMENT.md) describes the general procedure.
+The deployment script for a specific workstation, its checksums, backups and
+paths are not part of the public package.
 
-## Dlaczego nie install.sh?
+## Why not `install.sh`?
 
-Historyczny skrypt nie jest dołączony do publicznego pakietu. W starszej wersji:
+The historical script is not included in the public package. In an older version,
+it:
 
-- używa starego katalogu `build/`;
-- może usuwać jego zawartość przy niezgodnym cache CMake;
-- uruchamia kompilację na wszystkich rdzeniach;
-- instaluje pliki systemowe i zmienia autostart/labwc oraz wybrane wpisy WayVNC;
-- nie odtwarza backendów i usług obecnego urządzenia.
+- used the old `build/` directory;
+- could remove its contents when the CMake cache was incompatible;
+- compiled on every CPU core;
+- installed system files and changed autostart/labwc and selected WayVNC entries;
+- did not recreate the current device's backends and services.
 
-Dlatego nie jest zalecaną procedurą ani aktualizacją tej wersji.
+For that reason, it is neither the recommended procedure nor an update path for
+this version.
 
-## Usunięcie własnej, nowej instalacji
+## Removing your own new installation
 
-Najpierw wyłącz wyłącznie dodany przez siebie autostart i zachowaj dane.
-Lista plików zainstalowanych przez CMake jest w
-`build-redesign/install_manifest.txt`; dodatkowa systemowa polityka Polkit
-z kroku 5 jest osobnym plikiem.
+First disable only the autostart entry you added and preserve your data.
+The CMake installation-file list is in `build-redesign/install_manifest.txt`;
+the additional system Polkit policy from step 5 is a separate file.
 
-Nie wykonuj zbiorczego `rm` z manifestu na działającym urządzeniu:
-plik mógł zostać zastąpiony nowszą wersją lub być używany przez Recovery.
-Nie usuwaj współdzielonych pakietów, certyfikatów, ustawień sieci ani backupów.
-Ta dokumentacja nie dostarcza destrukcyjnego deinstalatora.
+Do not run a bulk `rm` from the manifest on a working device:
+a file could have been replaced by a newer version or be used by Recovery.
+Do not remove shared packages, certificates, network settings or backups.
+This documentation does not provide a destructive uninstaller.
 
-## Zakres weryfikacji instrukcji
+## Scope of verification
 
-Polecenia i ścieżki sprawdzono względem CMake oraz kodu projektu.
-Nazwy pakietów sprawdzono w lokalnych metadanych APT Debian 13.
-Nie wykonywano świeżej instalacji, instalacji pakietów, zmian Polkit,
-autostartu, sieci, VNC ani usług w trakcie przygotowywania dokumentacji.
+Commands and paths were checked against the project's CMake configuration and code.
+Package names were checked against local Debian 13 APT metadata.
+No fresh installation, package installation, Polkit change, autostart change,
+network change, VNC change or service operation was performed while preparing
+this documentation.
